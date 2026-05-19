@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Infinite Language Learning App</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+
+      font-family:Arial,sans-serif;
+
+      background:linear-gradient(
+        to right,
+        #4facfe,
+        #00f2fe
+      );
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      min-height:100vh;
+    }
+
+    .container{
+
+      width:500px;
+
+      background:white;
+
+      padding:35px;
+
+      border-radius:15px;
+
+      box-shadow:0 5px 15px rgba(0,0,0,0.3);
+
+      text-align:center;
+    }
+
+    h1{
+
+      margin-bottom:25px;
+
+      color:#333;
+
+      font-size:38px;
+    }
+
+    .card{
+
+      background:#f9f9f9;
+
+      padding:30px;
+
+      border-radius:12px;
+
+      margin-bottom:25px;
+    }
+
+    #word{
+
+      font-size:36px;
+
+      color:#007bff;
+
+      margin-bottom:20px;
+
+      font-weight:bold;
+    }
+
+    #meaning{
+
+      font-size:22px;
+
+      color:#555;
+
+      min-height:80px;
+    }
+
+    button{
+
+      padding:12px 20px;
+
+      margin:8px;
+
+      border:none;
+
+      border-radius:8px;
+
+      background:#007bff;
+
+      color:white;
+
+      font-size:16px;
+
+      cursor:pointer;
+
+      transition:0.3s;
+    }
+
+    button:hover{
+
+      background:#0056b3;
+
+      transform:scale(1.05);
+    }
+
+    #score{
+
+      margin-top:25px;
+
+      font-size:22px;
+
+      color:green;
+
+      font-weight:bold;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Language Learning App</h1>
+
+  <div class="card">
+
+    <div id="word">
+      Loading...
+    </div>
+
+    <div id="meaning">
+      Click "Show Meaning"
+    </div>
+
+  </div>
+
+  <button onclick="nextWord()">
+    Next Word
+  </button>
+
+  <button onclick="showMeaning()">
+    Show Meaning
+  </button>
+
+  <button onclick="markLearned()">
+    Mark Learned
+  </button>
+
+  <div id="score">
+    Learned Words: 0
+  </div>
+
+</div>
+
+<script>
+
+
+
+  const words = [
+
+    "Apple",
+    "Beautiful",
+    "Computer",
+    "Language",
+    "Education",
+    "Science",
+    "Future",
+    "Success",
+    "Friendship",
+    "Knowledge",
+    "Technology",
+    "Internet",
+    "Programming",
+    "Developer",
+    "Motivation",
+    "Adventure",
+    "Happiness",
+    "Journey",
+    "Nature",
+    "Freedom",
+    "Creativity",
+    "Energy",
+    "Wisdom",
+    "Leadership",
+    "Innovation",
+    "Opportunity",
+    "Communication",
+    "Confidence",
+    "Discipline",
+    "Experience",
+    "Imagination",
+    "Learning",
+    "Passion",
+    "Strategy",
+    "Victory",
+    "Dream",
+    "Challenge",
+    "Determination",
+    "Focus",
+    "Growth"
+
+  ];
+
+  let currentWord = "";
+
+  let learned = 0;
+
+
+
+  function loadWord() {
+
+    const randomIndex =
+
+      Math.floor(
+        Math.random() * words.length
+      );
+
+    currentWord =
+      words[randomIndex];
+
+    document.getElementById("word").innerText =
+      currentWord;
+
+    document.getElementById("meaning").innerText =
+      "Learning improves knowledge and communication.";
+
+  }
+
+
+  function showMeaning() {
+
+    const meanings = {
+
+      "Apple":"A fruit",
+
+      "Beautiful":"Very attractive",
+
+      "Computer":"Electronic machine",
+
+      "Language":"Method of communication",
+
+      "Education":"Process of learning",
+
+      "Science":"Study of nature",
+
+      "Future":"Upcoming time",
+
+      "Success":"Achievement of goal",
+
+      "Friendship":"Relationship between friends",
+
+      "Knowledge":"Information and understanding",
+
+      "Technology":"Application of science",
+
+      "Internet":"Global computer network",
+
+      "Programming":"Writing computer code",
+
+      "Developer":"Person who creates software",
+
+      "Motivation":"Reason to act",
+
+      "Adventure":"Exciting experience",
+
+      "Happiness":"Feeling of joy",
+
+      "Journey":"Travel from one place to another",
+
+      "Nature":"Natural world",
+
+      "Freedom":"State of liberty",
+
+      "Creativity":"Ability to create",
+
+      "Energy":"Power to do work",
+
+      "Wisdom":"Good judgment",
+
+      "Leadership":"Ability to guide",
+
+      "Innovation":"New idea or method",
+
+      "Opportunity":"Chance for progress",
+
+      "Communication":"Exchange of information",
+
+      "Confidence":"Belief in yourself",
+
+      "Discipline":"Self-control",
+
+      "Experience":"Knowledge from practice",
+
+      "Imagination":"Ability to form ideas",
+
+      "Learning":"Acquiring knowledge",
+
+      "Passion":"Strong enthusiasm",
+
+      "Strategy":"Plan to achieve goal",
+
+      "Victory":"Winning success",
+
+      "Dream":"Series of thoughts during sleep",
+
+      "Challenge":"Difficult task",
+
+      "Determination":"Firm decision",
+
+      "Focus":"Concentration",
+
+      "Growth":"Development process"
+
+    };
+
+    document.getElementById("meaning").innerText =
+
+      meanings[currentWord];
+
+  }
+
+
+
+  function nextWord() {
+
+    loadWord();
+
+  }
+
+
+  function markLearned() {
+
+    learned++;
+
+    document.getElementById("score").innerText =
+
+      "Learned Words: " + learned;
+
+  }
+
+
+
+  loadWord();
+
+</script>
+
+</body>
+
+</html>
